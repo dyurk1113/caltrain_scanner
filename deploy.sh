@@ -17,7 +17,7 @@ echo "Deploying $FUNCTION_NAME to project $PROJECT_ID..."
 gcloud functions deploy $FUNCTION_NAME \
     --project=$PROJECT_ID \
     --gen2 \
-    --runtime=python311 \
+    --runtime=python312 \
     --region=$REGION \
     --source=. \
     --entry-point=caltrain_check \

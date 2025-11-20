@@ -53,15 +53,12 @@ You will need the following API keys:
 ### 4. Device Setup
 
 #### Option A: Google Home (Android)
-1.  Open **Google Home App** -> **Automations**.
-2.  Create a **New Routine**.
-3.  **Starter**: "When an alarm is dismissed".
-4.  **Action**: "Try adding your own" -> Type: `Ask Caltrain Helper to check status`.
-    *   *Note: You may need to create a simple "Blueprint" or "Action" in the Google Assistant Console that points to your URL, OR use IFTTT as a bridge if direct URL calling is tricky.*
-    *   **Easier Alternative**: Use **IFTTT**.
-        1.  **If**: Android Device -> Alarm Dismissed.
-        2.  **Then**: Make a web request (to your Cloud Function URL).
-        3.  **Then**: (This part is tricky on Android without a 3rd party app like Tasker).
+**Recommended**: Use **Tasker** for the most reliable integration.
+See the detailed guide: [Android & Google Home Integration Guide](android_integration.md)
+
+1.  **Trigger**: Alarm Dismissed (via Tasker).
+2.  **Action**: Tasker calls your Cloud Function URL.
+3.  **Response**: Tasker speaks the text (on phone or cast to Home).
 
 #### Option B: iOS Shortcuts (iPhone)
 1.  Open **Shortcuts App** -> **Automation**.
@@ -86,3 +83,13 @@ I have verified the logic locally:
 - **Impactful Alert**: Returns `{"text": "Attention. ⚠️ Caltrain Alert: ..."}`.
 - **Non-Impactful Alert**: Returns `{"text": "There are active Caltrain alerts, but none affect your commute..."}`.
 
+
+## Troubleshooting & Fixes (Nov 19, 2025)
+
+### Deployment Timeout Issue
+**Problem**: The `deploy.sh` script was failing with a `TIMEOUT` error during the build step.
+**Cause**: The project's `pyproject.toml` requires Python `>=3.12`, but `deploy.sh` was configured to use the `python311` runtime. This version mismatch caused the build process to hang or fail.
+**Fix**: Updated `deploy.sh` to use `--runtime=python312`.
+**Verification**:
+- Ran `./deploy.sh` successfully.
+- Verified the endpoint responds correctly via `curl`.
